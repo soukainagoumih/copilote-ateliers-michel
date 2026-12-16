@@ -76,10 +76,29 @@ Puis, une fois le travail prêt :
 
 ```
 git add fichiers-modifies
-git commit -m "Ce que j'ai fait"
+git commit -m "feat: ce que j'ai fait"
 git push -u origin nom-de-ma-branche
 ```
 
 Ouvrez ensuite une pull request vers `main` et faites-la relire par un autre membre.
 
+### Étiquettes des commits
+
+Chaque message de commit commence par une étiquette :
+
+| Étiquette | Quand l'utiliser | Exemple |
+|---|---|---|
+| `feat:` | Nouvelle fonctionnalité | `feat: ajout de la route /alertes` |
+| `fix:` | Correction d'un bug | `fix: correction du calcul de la TVA` |
+| `docs:` | Documentation | `docs: mise à jour du README` |
+| `test:` | Tests | `test: vérification des doublons` |
+| `refactor:` | Code réorganisé, même résultat | `refactor: découpage du nettoyage` |
+| `chore:` | Configuration, dépendances | `chore: ajout d'une bibliothèque` |
+
+### Dépendances
+
 Si vous ajoutez une bibliothèque Python, ajoutez-la aussi dans `requirements.txt` avec sa version.
+
+## Manifestos d'usage de l'IA
+
+- [Manifesto de Soukaina](MANIFESTO-soukaina.md)
