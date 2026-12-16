@@ -1,0 +1,2 @@
+# Ne jamais modifier les fichiers de Bruno (sinon les PDF peuvent être abîmés sous Windows)
+data/** -text
