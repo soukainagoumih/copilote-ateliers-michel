@@ -1,1 +1,85 @@
-# copilote-ateliers-michel
+# Copilote Ateliers Michel
+
+Application web qui aide Bruno, menuisier, à préparer ses devis. Projet de groupe, hackathon MD5 HETIC. Rendu : vendredi 18 décembre 2026.
+
+## Installation
+
+Il faut Git, **Python 3.13** et **Node.js 20 ou plus récent**.
+
+```
+git clone https://github.com/soukainagoumih/copilote-ateliers-michel.git
+cd copilote-ateliers-michel
+```
+
+### Windows (PowerShell)
+
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+cd frontend
+npm ci
+```
+
+### Mac / Linux
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+cp .env.example .env
+cd frontend
+npm ci
+```
+
+Remplissez ensuite `.env` avec vos clés. Ce fichier ne doit jamais aller sur GitHub.
+
+## Vérifier l'installation
+
+À la racine du projet (sur Mac et Linux, remplacez `.venv\Scripts\python` par `.venv/bin/python`) :
+
+```
+.venv\Scripts\python -c "import pandas, fastapi, neo4j, google.genai; print('OK')"
+```
+
+Pour le front, lancez ces commandes puis ouvrez http://localhost:5173 :
+
+```
+cd frontend
+npm run dev
+```
+
+## Organisation
+
+| Dossier | Contenu | Responsable |
+|---|---|---|
+| `backend/` | Nettoyage des données et SQL | Soukaina |
+| `backend/api/` | Structure de l'API FastAPI et déploiement | Kacem |
+| `graphe/` | Produits, fournisseurs, règles RGE/TVA, accords | Hocine |
+| `agent/` | Pré-devis et questions au référentiel (LLM) | Samy |
+| `frontend/` | Interface | Maha |
+| `data/` | Fichiers fictifs de Bruno, à ne pas modifier | Tous |
+| `tests/` | Tests | Tous |
+
+Kacem prépare la structure de l'API, puis chacun écrit les routes de son module.
+
+## Travailler à plusieurs
+
+On ne travaille pas directement sur `main`. Chacun crée sa branche :
+
+```
+git switch main
+git pull
+git switch -c nom-de-ma-branche
+```
+
+Puis, une fois le travail prêt :
+
+```
+git add fichiers-modifies
+git commit -m "Ce que j'ai fait"
+git push -u origin nom-de-ma-branche
+```
+
+Ouvrez ensuite une pull request vers `main` et faites-la relire par un autre membre.
+
+Si vous ajoutez une bibliothèque Python, ajoutez-la aussi dans `requirements.txt` avec sa version.

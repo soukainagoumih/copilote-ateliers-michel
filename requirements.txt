@@ -1,0 +1,20 @@
+# API
+fastapi==0.168.1
+uvicorn==0.58.0
+python-dotenv==1.2.4
+
+# Données et SQL
+pandas==3.1.2
+openpyxl==3.1.5
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.10
+
+# Graphe
+neo4j==6.4.1
+
+# LLM
+google-genai==3.10.0
+
+# Tests
+pytest==9.2.0
+httpx==0.29.0

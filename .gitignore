@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Front
+node_modules/
+# "lib/" est ignoré plus haut pour Python, mais utile dans le front
+!frontend/src/lib/
+
+# Système
+.DS_Store
