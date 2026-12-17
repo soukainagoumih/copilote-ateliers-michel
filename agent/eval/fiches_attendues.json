@@ -1,0 +1,222 @@
+{
+ "_note": "Fiche attendue pour chaque note (lecture humaine). Sert aux tests hors-ligne et à mesurer l'extraction Gemini.",
+ "fiches": {
+  "note_01.txt": {
+   "client": "Gaudin",
+   "ville": null,
+   "date_visite": "14/10",
+   "annee_construction": 1978,
+   "logement_plus_de_2_ans": true,
+   "etage": null,
+   "ascenseur": null,
+   "acces_difficile": true,
+   "hyper_centre_ou_abf": null,
+   "budget_max_ttc": null,
+   "delai_souhaite": null,
+   "facturation": null,
+   "ouvrages": [
+    {
+     "citation": "salon : baie 240 alu RAL 7016 (anthracite) remplace ancienne bois, dépose ok",
+     "materiau": "alu",
+     "vantaux": null,
+     "largeur_cm": 240,
+     "hauteur_cm": null,
+     "quantite": 1,
+     "motorisation": "inconnue",
+     "couleur": "RAL 7016 anthracite",
+     "particularite": null,
+     "usage": "logement",
+     "depose_ancien_dormant": true,
+     "type_ouvrage": "baie_coulissante"
+    },
+    {
+     "citation": "cuisine fenetre 2v pvc blanc 115x125 env.",
+     "materiau": "pvc",
+     "vantaux": 2,
+     "largeur_cm": 115,
+     "hauteur_cm": 125,
+     "quantite": 1,
+     "motorisation": "inconnue",
+     "couleur": "blanc",
+     "particularite": null,
+     "usage": "logement",
+     "depose_ancien_dormant": null,
+     "type_ouvrage": "fenetre"
+    },
+    {
+     "citation": "3 VR élec, motorisation somfy demandée",
+     "materiau": "inconnu",
+     "vantaux": null,
+     "largeur_cm": null,
+     "hauteur_cm": null,
+     "quantite": 3,
+     "motorisation": "electrique",
+     "couleur": null,
+     "particularite": null,
+     "usage": "logement",
+     "depose_ancien_dormant": null,
+     "type_ouvrage": "volet_roulant"
+    }
+   ],
+   "elements_reportes": [],
+   "questions_a_poser": [
+    "Cotes exactes de la fenêtre de cuisine (115x125 environ) ?",
+    "Dimensions des 3 volets roulants ?",
+    "L'accès jardin étroit justifie-t-il la majoration accès difficile ?"
+   ]
+  },
+  "note_02.txt": {
+   "client": "Pasquier",
+   "ville": null,
+   "date_visite": null,
+   "annee_construction": null,
+   "logement_plus_de_2_ans": null,
+   "etage": 3,
+   "ascenseur": false,
+   "acces_difficile": null,
+   "hyper_centre_ou_abf": null,
+   "budget_max_ttc": 6000,
+   "delai_souhaite": "fin janvier",
+   "facturation": null,
+   "ouvrages": [
+    {
+     "citation": "4 fenêtres pvc 2v, dont 1 cintrée",
+     "materiau": "pvc",
+     "vantaux": 2,
+     "largeur_cm": null,
+     "hauteur_cm": null,
+     "quantite": 3,
+     "motorisation": "inconnue",
+     "couleur": null,
+     "particularite": null,
+     "usage": "logement",
+     "depose_ancien_dormant": null,
+     "type_ouvrage": "fenetre"
+    },
+    {
+     "citation": "dont 1 cintrée (?? demander kpro)",
+     "materiau": "pvc",
+     "vantaux": 2,
+     "largeur_cm": null,
+     "hauteur_cm": null,
+     "quantite": 1,
+     "motorisation": "inconnue",
+     "couleur": null,
+     "particularite": "cintrée",
+     "usage": "logement",
+     "depose_ancien_dormant": null,
+     "type_ouvrage": "fenetre"
+    }
+   ],
+   "elements_reportes": [],
+   "questions_a_poser": [
+    "Prix de la fenêtre cintrée à demander à KPRO",
+    "Année de construction de l'immeuble ?",
+    "Cotes des fenêtres ?"
+   ]
+  },
+  "note_03.txt": {
+   "client": "SCI Tilleuls",
+   "ville": null,
+   "date_visite": null,
+   "annee_construction": null,
+   "logement_plus_de_2_ans": null,
+   "etage": null,
+   "ascenseur": null,
+   "acces_difficile": null,
+   "hyper_centre_ou_abf": null,
+   "budget_max_ttc": null,
+   "delai_souhaite": null,
+   "facturation": "en 2 fois",
+   "ouvrages": [
+    {
+     "citation": "12 fen alu 1v",
+     "materiau": "alu",
+     "vantaux": 1,
+     "largeur_cm": null,
+     "hauteur_cm": null,
+     "quantite": 12,
+     "motorisation": "inconnue",
+     "couleur": null,
+     "particularite": null,
+     "usage": "inconnu",
+     "depose_ancien_dormant": null,
+     "type_ouvrage": "fenetre"
+    },
+    {
+     "citation": "6 PE",
+     "materiau": "inconnu",
+     "vantaux": null,
+     "largeur_cm": null,
+     "hauteur_cm": null,
+     "quantite": 6,
+     "motorisation": "inconnue",
+     "couleur": null,
+     "particularite": null,
+     "usage": "inconnu",
+     "depose_ancien_dormant": null,
+     "type_ouvrage": "porte_entree"
+    }
+   ],
+   "elements_reportes": [],
+   "questions_a_poser": [
+    "PE = porte d'entrée ou porte-fenêtre ?",
+    "Quels ouvrages concernent le local commercial (TVA 20 %) ?",
+    "Coordonnées du syndic ?",
+    "Année de construction ?"
+   ]
+  },
+  "note_04.txt": {
+   "client": "Rouxel",
+   "ville": null,
+   "date_visite": null,
+   "annee_construction": null,
+   "logement_plus_de_2_ans": null,
+   "etage": null,
+   "ascenseur": null,
+   "acces_difficile": null,
+   "hyper_centre_ou_abf": null,
+   "budget_max_ttc": null,
+   "delai_souhaite": null,
+   "facturation": null,
+   "ouvrages": [
+    {
+     "citation": "la porte d'entrée en alu gris comme chez le voisin",
+     "materiau": "alu",
+     "vantaux": null,
+     "largeur_cm": null,
+     "hauteur_cm": null,
+     "quantite": 1,
+     "motorisation": "inconnue",
+     "couleur": "gris",
+     "particularite": "comme chez le voisin",
+     "usage": "logement",
+     "depose_ancien_dormant": null,
+     "type_ouvrage": "porte_entree"
+    },
+    {
+     "citation": "les volets battants en bois, il veut garder le bois",
+     "materiau": "bois",
+     "vantaux": null,
+     "largeur_cm": null,
+     "hauteur_cm": null,
+     "quantite": 1,
+     "motorisation": "inconnue",
+     "couleur": null,
+     "particularite": null,
+     "usage": "logement",
+     "depose_ancien_dormant": null,
+     "type_ouvrage": "volet_battant"
+    }
+   ],
+   "elements_reportes": [
+    "cuisine (on verra plus tard)"
+   ],
+   "questions_a_poser": [
+    "Nombre de volets battants ?",
+    "Modèle exact de la porte du voisin ?",
+    "Année de construction de la maison ?"
+   ]
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "_note": "10 questions de Bruno. 'doit_contenir' : chaque groupe doit avoir au moins un mot présent dans la réponse. 'sources_attendues' : ids qui doivent figurer dans les sources renvoyées.",
+ "questions": [
+  {
+   "question": "Quelle TVA pour la baie alu des Gaudin ? Maison de 1978.",
+   "doit_contenir": [
+    [
+     "5,5",
+     "5.5"
+    ]
+   ],
+   "sources_attendues": [
+    "RGE-BAIE-02"
+   ]
+  },
+  {
+   "question": "Quels fournisseurs ont un accord actif ?",
+   "doit_contenir": [
+    [
+     "K-Line"
+    ],
+    [
+     "Deceuninck"
+    ],
+    [
+     "Bubendorff"
+    ]
+   ],
+   "sources_attendues": [
+    "K-Line"
+   ]
+  },
+  {
+   "question": "Le volet roulant solaire Bubendorff donne-t-il droit à la TVA à 5,5 % ?",
+   "doit_contenir": [
+    [
+     "non",
+     "pas"
+    ],
+    [
+     "10"
+    ]
+   ],
+   "sources_attendues": [
+    "TVA-RENO-STD-05"
+   ]
+  },
+  {
+   "question": "Quelle TVA pour un dressing sur mesure ?",
+   "doit_contenir": [
+    [
+     "20"
+    ]
+   ],
+   "sources_attendues": [
+    "TVA-NEUF-AGENC-06"
+   ]
+  },
+  {
+   "question": "Combien d'heures de pose pour une porte d'entrée en chêne massif ?",
+   "doit_contenir": [
+    [
+     "5"
+    ]
+   ],
+   "sources_attendues": [
+    "BOIS-PORTE-MASSIF-07"
+   ]
+  },
+  {
+   "question": "Quelle majoration pour un chantier au 3e étage sans ascenseur ?",
+   "doit_contenir": [
+    [
+     "15"
+    ]
+   ],
+   "sources_attendues": [
+    "MAJ-CHNT-ACCES-08"
+   ]
+  },
+  {
+   "question": "Quel est le prix de vente HT de la fenêtre PVC oscillo-battant ?",
+   "doit_contenir": [
+    [
+     "319,20",
+     "319.20",
+     "319,2",
+     "319.2"
+    ]
+   ],
+   "sources_attendues": [
+    "PVC-OSCILLO-015"
+   ]
+  },
+  {
+   "question": "L'accord avec Millet est-il encore valable ?",
+   "doit_contenir": [
+    [
+     "non",
+     "expir",
+     "plus"
+    ]
+   ],
+   "sources_attendues": [
+    "Millet Portes & Fenêtres"
+   ]
+  },
+  {
+   "question": "Fenêtre PVC 2 vantaux dans un logement construit en 2025 : quelle TVA ?",
+   "doit_contenir": [
+    [
+     "20"
+    ]
+   ],
+   "sources_attendues": [
+    "TVA-NEUF-AGENC-06"
+   ]
+  },
+  {
+   "question": "Quelle remise ai-je chez K-Line et jusqu'à quand ?",
+   "doit_contenir": [
+    [
+     "8"
+    ],
+    [
+     "2026",
+     "31/12",
+     "décembre"
+    ]
+   ],
+   "sources_attendues": [
+    "K-Line"
+   ]
+  }
+ ]
+}
