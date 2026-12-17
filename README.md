@@ -7,7 +7,7 @@ Application web qui aide Bruno, menuisier, à préparer ses devis. Projet de gro
 Il faut Git, **Python 3.13** et **Node.js 20 ou plus récent**.
 
 ```
-git clone https://github.com/soukainagoumih/copilote-ateliers-michel.git
+git clone -b dev https://github.com/soukainagoumih/copilote-ateliers-michel.git
 cd copilote-ateliers-michel
 ```
 
@@ -32,6 +32,14 @@ npm ci
 ```
 
 Remplissez ensuite `.env` avec vos clés. Ce fichier ne doit jamais aller sur GitHub.
+
+## Créer la base de données
+
+Sans adresse Neon, laissez `DATABASE_URL=` vide dans `.env` : une base locale est créée. Cette commande efface et recharge les tables :
+
+```
+.venv\Scripts\python -m backend.base
+```
 
 ## Vérifier l'installation
 
@@ -64,10 +72,13 @@ Kacem prépare la structure de l'API, puis chacun écrit les routes de son modul
 
 ## Travailler à plusieurs
 
-On ne travaille pas directement sur `main`. Chacun crée sa branche :
+- `dev` : la branche commune, qui regroupe le travail de tout le monde.
+- `main` : la version finale. On y fusionne `dev` une seule fois, à la fin.
+
+On ne travaille directement ni sur `main`, ni sur `dev`. Chacun crée sa branche depuis `dev` :
 
 ```
-git switch main
+git switch dev
 git pull
 git switch -c nom-de-ma-branche
 ```
@@ -80,7 +91,14 @@ git commit -m "feat: ce que j'ai fait"
 git push -u origin nom-de-ma-branche
 ```
 
-Ouvrez ensuite une pull request vers `main` et faites-la relire par un autre membre.
+Ouvrez ensuite une pull request **vers `dev`** (GitHub propose `main` par défaut, il faut le changer) et faites-la relire par un autre membre.
+
+Pour récupérer dans votre branche le travail ajouté à `dev` par les autres :
+
+```
+git fetch
+git merge origin/dev
+```
 
 ### Étiquettes des commits
 
