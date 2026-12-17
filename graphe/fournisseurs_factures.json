@@ -1,0 +1,8 @@
+{
+  "_lisez_moi": "Fournisseurs lus sur les factures scannées de Bruno (data/3-.../03-Factures-fournisseurs-scannees). Aucun n'apparaît dans le référentiel. alias_de reste null tant que l'équivalence n'est pas confirmée (question posée au prof) : on n'invente pas que KPRO = K-Line. Pour confirmer, mettre le nom exact du fournisseur du référentiel, puis relancer python -m graphe.chargement.",
+  "fournisseurs": [
+    {"nom": "KPRO Menuiseries", "alias_de": null, "factures": ["scan_DOC_20260156.jpg", "scan_Numérisation_20260695.jpg"]},
+    {"nom": "MENUIZ'OUEST", "alias_de": null, "factures": ["scan_IMG_20260569.jpg", "scan_DOC_20260452.jpg", "scan_Numérisation_20260392.jpg"]},
+    {"nom": "FENÊTRALU SAS", "alias_de": null, "factures": ["scan_IMG_20260256.jpg"]}
+  ]
+}
