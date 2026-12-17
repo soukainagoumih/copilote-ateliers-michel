@@ -229,3 +229,6 @@ node_modules/
 
 # Système
 .DS_Store
+
+# Pré-devis générés en local par le module agent
+var/
