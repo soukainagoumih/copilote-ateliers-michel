@@ -1,5 +1,6 @@
 -- Compatible PostgreSQL (Neon) et SQLite (en local).
 
+DROP TABLE IF EXISTS accord_fournisseur;
 DROP TABLE IF EXISTS ecriture_compta;
 DROP TABLE IF EXISTS pose;
 DROP TABLE IF EXISTS devis;
@@ -47,4 +48,11 @@ CREATE TABLE ecriture_compta (
     libelle        VARCHAR(100) NOT NULL,
     debit          NUMERIC(10, 2) NOT NULL,
     credit         NUMERIC(10, 2) NOT NULL
+);
+
+CREATE TABLE accord_fournisseur (
+    fournisseur VARCHAR(100) PRIMARY KEY,
+    actif       BOOLEAN NOT NULL,
+    remise_pct  NUMERIC(5, 2) NOT NULL,
+    date_fin    DATE NOT NULL
 );
