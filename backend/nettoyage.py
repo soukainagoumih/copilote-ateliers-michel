@@ -1,4 +1,4 @@
-"""Nettoyage des fichiers de Bruno : suivi des devis, planning des poses, comptabilité."""
+"""Nettoyage des fichiers de Bruno : devis, planning des poses, comptabilité, accords fournisseurs."""
 
 import re
 from datetime import date, datetime
@@ -6,10 +6,12 @@ from pathlib import Path
 
 import pandas as pd
 
-DATA = Path(__file__).parent.parent / "data" / "3-Donnees-Ateliers-Michel-FICTIF"
+DOSSIER_DATA = Path(__file__).parent.parent / "data"
+DATA = DOSSIER_DATA / "3-Donnees-Ateliers-Michel-FICTIF"
 FICHIER_DEVIS = DATA / "01-Tableurs-de-Bruno" / "SUIVI DEVIS 2026 v3 FINAL (2).xlsx"
 FICHIER_PLANNING = DATA / "01-Tableurs-de-Bruno" / "planning poses 2026.xlsx"
 FICHIER_COMPTA = DATA / "02-Comptabilite" / "export_compta_2026_cabinet.csv"
+FICHIER_REFERENTIEL = DOSSIER_DATA / "2-Referentiels-Ateliers-Michel.xlsx"
 
 ANNEE = 2026
 
@@ -130,6 +132,18 @@ def nettoyer_compta():
             "libelle": brut["EcritureLib"],
             "debit": brut["Debit"].fillna(0),
             "credit": brut["Credit"].fillna(0),
+        }
+    )
+
+
+def nettoyer_accords():
+    brut = pd.read_excel(FICHIER_REFERENTIEL, sheet_name="Accords_Fournisseurs")
+    return pd.DataFrame(
+        {
+            "fournisseur": brut["Fournisseur"].str.strip(),
+            "actif": brut["Accord_Actif"].str.strip().str.lower() == "oui",
+            "remise_pct": brut["Remise_Negociee_Pct"],
+            "date_fin": pd.to_datetime(brut["Date_Fin_Accord"]).dt.date,
         }
     )
 

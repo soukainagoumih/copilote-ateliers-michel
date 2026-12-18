@@ -55,8 +55,9 @@ def test_devis_propres():
 def test_base_chargee(moteur):
     with moteur.connect() as c:
         nombres = {t: c.execute(text(f"SELECT COUNT(*) FROM {t}")).scalar() for t in
-                   ("client", "devis", "pose", "ecriture_compta")}
-    assert nombres == {"client": 12, "devis": 95, "pose": 109, "ecriture_compta": 219}
+                   ("client", "devis", "pose", "ecriture_compta", "accord_fournisseur")}
+    assert nombres == {"client": 12, "devis": 95, "pose": 109, "ecriture_compta": 219,
+                       "accord_fournisseur": 5}
 
 
 def test_rechargement_sans_doublon(moteur):
@@ -88,6 +89,29 @@ def test_alertes_collent_avec_les_fichiers(moteur):
     assert len(a["heures_depassees"]) == (poses["heures_reelles"] > poses["heures_prevues"]).sum()
 
 
+@pytest.mark.parametrize(
+    "jour, attendu",
+    [
+        (date(2026, 5, 1), {}),
+        (date(2026, 6, 30), {"Millet Portes & Fenêtres": "expire bientôt"}),
+        (date(2026, 7, 1), {"Millet Portes & Fenêtres": "expiré"}),
+        (
+            date(2026, 12, 17),
+            {
+                "Millet Portes & Fenêtres": "expiré",
+                "K-Line": "expire bientôt",
+                "Deceuninck": "expire bientôt",
+                "Bubendorff": "expire bientôt",
+                "Somfy / Bubendorff": "expire bientôt",
+            },
+        ),
+    ],
+)
+def test_accords_a_renouveler(moteur, jour, attendu):
+    accords = requetes.alertes(moteur, aujourd_hui=jour)["accords_a_renouveler"]
+    assert {a["fournisseur"]: a["etat"] for a in accords} == attendu
+
+
 def test_routes(moteur, monkeypatch):
     monkeypatch.setattr(donnees, "connexion", lambda: moteur)
     app = FastAPI()
@@ -95,5 +119,5 @@ def test_routes(moteur, monkeypatch):
     client = TestClient(app)
     assert client.get("/dashboard").json()["nb_devis"] == 95
     assert set(client.get("/alertes").json()) == {
-        "devis_sans_reponse", "tva_reduite_sans_rge", "heures_depassees"
+        "devis_sans_reponse", "tva_reduite_sans_rge", "heures_depassees", "accords_a_renouveler"
     }

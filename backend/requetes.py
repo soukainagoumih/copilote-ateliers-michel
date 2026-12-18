@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from sqlalchemy import Date, bindparam, text
 
 JOURS_SANS_REPONSE = 30
+PREAVIS_ACCORD = 30  # même délai que le module agent
 
 TOTAUX = text("""
     SELECT COUNT(*) AS nb_devis,
@@ -63,7 +64,15 @@ HEURES_DEPASSEES = text("""
     ORDER BY depassement DESC, p.semaine, p.id
 """)
 
-NOMBRES = {"montant", "heures_prevues", "heures_reelles", "depassement"}
+ACCORDS_A_RENOUVELER = text("""
+    SELECT fournisseur, remise_pct, date_fin,
+           CASE WHEN date_fin < :aujourd_hui THEN 'expiré' ELSE 'expire bientôt' END AS etat
+    FROM accord_fournisseur
+    WHERE date_fin <= :limite
+    ORDER BY date_fin, fournisseur
+""").bindparams(bindparam("aujourd_hui", type_=Date), bindparam("limite", type_=Date))
+
+NOMBRES = {"remise_pct", "montant", "heures_prevues", "heures_reelles", "depassement"}
 
 
 def _lignes(c, requete, **parametres):
@@ -73,8 +82,8 @@ def _lignes(c, requete, **parametres):
         ligne = dict(ligne)
         for cle in NOMBRES & ligne.keys():
             ligne[cle] = float(ligne[cle])
-        if "date_devis" in ligne:
-            ligne["date_devis"] = str(ligne["date_devis"])
+        for cle in {"date_devis", "date_fin"} & ligne.keys():
+            ligne[cle] = str(ligne[cle])
         if "relance" in ligne:
             ligne["relance"] = bool(ligne["relance"])
         resultat.append(ligne)
@@ -106,10 +115,17 @@ def dashboard(moteur):
 
 
 def alertes(moteur, aujourd_hui=None):
-    limite = (aujourd_hui or date.today()) - timedelta(days=JOURS_SANS_REPONSE)
+    aujourd_hui = aujourd_hui or date.today()
+    limite = aujourd_hui - timedelta(days=JOURS_SANS_REPONSE)
     with moteur.connect() as c:
         return {
             "devis_sans_reponse": _lignes(c, SANS_REPONSE, limite=limite),
             "tva_reduite_sans_rge": _lignes(c, TVA_SANS_RGE),
             "heures_depassees": _lignes(c, HEURES_DEPASSEES),
+            "accords_a_renouveler": _lignes(
+                c,
+                ACCORDS_A_RENOUVELER,
+                aujourd_hui=aujourd_hui,
+                limite=aujourd_hui + timedelta(days=PREAVIS_ACCORD),
+            ),
         }

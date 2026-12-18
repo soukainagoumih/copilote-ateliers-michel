@@ -11,7 +11,7 @@ import pandas as pd
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
-from backend.nettoyage import nettoyer_compta, nettoyer_devis, nettoyer_planning
+from backend.nettoyage import nettoyer_accords, nettoyer_compta, nettoyer_devis, nettoyer_planning
 
 RACINE = Path(__file__).parent.parent
 SCHEMA = Path(__file__).parent / "schema.sql"
@@ -47,7 +47,13 @@ def charger(moteur):
         for commande in SCHEMA.read_text(encoding="utf-8").split(";"):
             if commande.strip():
                 c.exec_driver_sql(commande)
-        lignes = {"client": clients, "devis": devis, "pose": poses, "ecriture_compta": compta}
+        lignes = {
+            "client": clients,
+            "devis": devis,
+            "pose": poses,
+            "ecriture_compta": compta,
+            "accord_fournisseur": nettoyer_accords(),
+        }
         for nom, table in lignes.items():
             table.to_sql(nom, c, if_exists="append", index=False)
     return {nom: len(table) for nom, table in lignes.items()}
