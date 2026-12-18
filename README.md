@@ -116,7 +116,3 @@ Chaque message de commit commence par une étiquette :
 ### Dépendances
 
 Si vous ajoutez une bibliothèque Python, ajoutez-la aussi dans `requirements.txt` avec sa version.
-
-## Manifestos d'usage de l'IA
-
-- [Manifesto de Soukaina](MANIFESTO-soukaina.md)
