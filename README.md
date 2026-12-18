@@ -7,8 +7,8 @@ Application web qui aide Bruno, menuisier, à préparer ses devis. Projet de gro
 Il faut Git, **Python 3.13** et **Node.js 20 ou plus récent**.
 
 ```
-git clone -b dev https://github.com/soukainagoumih/copilote-ateliers-michel.git
-cd copilote-ateliers-michel
+git clone -b dev https://github.com/soukainagoumih/copilote-menuiserie.git
+cd copilote-menuiserie
 ```
 
 ### Windows (PowerShell)
